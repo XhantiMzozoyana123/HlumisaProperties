@@ -152,6 +152,7 @@ builder.Services.AddScoped<ITransactionLedgerService, TransactionLedgerService>(
 builder.Services.AddScoped<IReferralService, ReferralService>();
 builder.Services.AddScoped<IBuyerService, BuyerService>();
 builder.Services.AddScoped<ISellerService, SellerService>();
+builder.Services.AddScoped<IAgentService, AgentService>();
 
 // ======================================================
 // HANGFIRE CONFIGURATION

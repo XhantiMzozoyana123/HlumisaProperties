@@ -11,6 +11,7 @@ import { getStoredUser, fetchPublicProfilePicture } from "@/lib/auth";
 const fullNavItems = [
   { label: "Dashboard", href: "/admin/dashboard", icon: "◉" },
   { label: "Referrals", href: "/admin/referrals", icon: "◎" },
+  { label: "Agents", href: "/admin/agents", icon: "🤝" },
   { label: "Properties", href: "/admin/properties", icon: "◆" },
   { label: "Books", href: "/admin/books", icon: "" },
   { label: "Books Understanding", href: "/admin/books/understanding", icon: "" },

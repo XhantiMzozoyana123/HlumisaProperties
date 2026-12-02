@@ -1,7 +1,7 @@
 // Hardcoded production API base URL — intentionally NOT read from an env var,
 // so a stale build-time value can never make a deployed UI talk to the wrong API.
 // For local development against a local API, temporarily change this constant.
-const apiBaseUrl = "https://api.hlumisaproperties.online";
+const apiBaseUrl = "http://localhost:5216";
 
 export function apiUrl(path: string) {
   return `${apiBaseUrl}${path}`;
@@ -86,6 +86,16 @@ export type Referral = {
   intent: "buy" | "sell";
   note: string;
   date: string;
+  isDiscarded: boolean;
+  createdAt?: string;
+};
+
+export type Agent = {
+  id: number;
+  fullName: string;
+  phoneNumber: string;
+  email: string;
+  area: string;
   isDiscarded: boolean;
   createdAt?: string;
 };
@@ -256,6 +266,44 @@ export async function deleteReferral(id: number): Promise<void> {
 export async function toggleReferralDiscarded(id: number): Promise<Referral> {
   const response = await fetch(apiUrl(`/api/referrals/${id}/toggle-discard`), { method: "PATCH", headers: authHeaders() });
   if (!response.ok) throw new Error(`Failed to toggle referral discard (${response.status})`);
+  return response.json();
+}
+
+// Agents
+export async function fetchAgents(): Promise<Agent[]> {
+  const response = await fetch(apiUrl("/api/agents"), { cache: "no-store", headers: authHeaders() });
+  if (!response.ok) throw new Error(`Failed to load agents (${response.status})`);
+  return response.json();
+}
+
+export async function createAgent(data: Partial<Agent>): Promise<Agent> {
+  const response = await fetch(apiUrl("/api/agents"), {
+    method: "POST",
+    headers: mergeHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) throw new Error(`Failed to create agent (${response.status})`);
+  return response.json();
+}
+
+export async function updateAgent(id: number, data: Partial<Agent>): Promise<Agent> {
+  const response = await fetch(apiUrl(`/api/agents/${id}`), {
+    method: "PUT",
+    headers: mergeHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) throw new Error(`Failed to update agent (${response.status})`);
+  return response.json();
+}
+
+export async function deleteAgent(id: number): Promise<void> {
+  const response = await fetch(apiUrl(`/api/agents/${id}`), { method: "DELETE", headers: authHeaders() });
+  if (!response.ok) throw new Error(`Failed to delete agent (${response.status})`);
+}
+
+export async function toggleAgentDiscarded(id: number): Promise<Agent> {
+  const response = await fetch(apiUrl(`/api/agents/${id}/toggle-discard`), { method: "PATCH", headers: authHeaders() });
+  if (!response.ok) throw new Error(`Failed to toggle agent discard (${response.status})`);
   return response.json();
 }
 

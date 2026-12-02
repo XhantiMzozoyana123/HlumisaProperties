@@ -41,6 +41,7 @@ namespace HlumisaProperties.Domain
         public DbSet<WhatsAppMessage> WhatsAppMessages { get; set; }
         public DbSet<TransactionLedger> TransactionLedgers { get; set; }
         public DbSet<Referral> Referrals { get; set; }
+        public DbSet<Agent> Agents { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -319,6 +320,36 @@ namespace HlumisaProperties.Domain
             modelBuilder.Entity<Referral>()
                 .HasIndex(r => r.Intent)
                 .HasDatabaseName("IX_Referral_Intent");
+
+            // Agent Indexes
+            modelBuilder.Entity<Agent>()
+                .HasIndex(a => a.IsDiscarded)
+                .HasDatabaseName("IX_Agent_IsDiscarded");
+
+            modelBuilder.Entity<Agent>()
+                .HasIndex(a => a.PhoneNumber)
+                .HasDatabaseName("IX_Agent_PhoneNumber");
+
+            // Agent Property Constraints
+            modelBuilder.Entity<Agent>(eb =>
+            {
+                eb.Property(a => a.FullName)
+                    .HasMaxLength(255)
+                    .IsRequired();
+
+                eb.Property(a => a.PhoneNumber)
+                    .HasMaxLength(50)
+                    .IsRequired();
+
+                eb.Property(a => a.Email)
+                    .HasMaxLength(255);
+
+                eb.Property(a => a.Area)
+                    .HasMaxLength(255);
+
+                eb.Property(a => a.IsDiscarded)
+                    .HasDefaultValue(false);
+            });
 
             // Referral Property Constraints
             modelBuilder.Entity<Referral>(eb =>
