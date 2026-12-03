@@ -8,7 +8,7 @@ type AgentForm = {
   phoneNumber: string;
 };
 
-const apiBaseUrl = "http://localhost:5216";
+const apiBaseUrl = "https://api.hlumisaproperties.online";
 
 function apiUrl(path: string) {
   return `${apiBaseUrl}${path}`;

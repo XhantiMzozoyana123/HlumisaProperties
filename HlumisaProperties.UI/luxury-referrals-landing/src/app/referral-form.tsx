@@ -11,7 +11,7 @@ type PersonForm = {
 // Hardcoded production API base URL — intentionally NOT read from an env var,
 // so a stale build-time value can never make a deployed UI talk to the wrong API.
 // For local development against a local API, temporarily change this constant.
-const apiBaseUrl = "http://localhost:5216";
+const apiBaseUrl = "https://api.hlumisaproperties.online";
 
 function apiUrl(path: string) {
   return `${apiBaseUrl}${path}`;
