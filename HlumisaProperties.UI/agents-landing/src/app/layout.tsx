@@ -9,7 +9,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   useEffect(() => {
-    document.title = "Hlumisa Properties | Referral Commission Landing Page";
+    document.title = "Hlumisa Properties | Agent Sign-Up";
   }, []);
 
   return (
