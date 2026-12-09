@@ -58,9 +58,9 @@ export default function RootLayout({
               <div>
                 <p className="mb-3 text-xs uppercase tracking-[0.3em] text-amber-200/80">Contact</p>
                 <div className="space-y-2 text-sm text-stone-400">
-                  <p>info@hlumisaproperties.co.za</p>
-                  <p>+27 (0) 82 555 0001</p>
-                  <p>Umhlanga Ridge, Durban</p>
+                  <p>zola@hlumisaproperties.online</p>
+                  <p>+27 78 859 9963</p>
+                  <p>4 Westering Road, Port Elizabeth</p>
                 </div>
               </div>
             </div>

@@ -19,7 +19,7 @@ export default function ContactPage() {
           <div className="backdrop-card rounded-[1.5rem] p-6">
             <p className="mb-5 text-xs uppercase tracking-[0.3em] text-amber-200/80">Send a Message</p>
             <form
-              action="mailto:info@hlumisaproperties.co.za"
+              action="mailto:zola@hlumisaproperties.online"
               method="POST"
               encType="text/plain"
               className="space-y-5"
@@ -87,26 +87,26 @@ export default function ContactPage() {
               <div className="space-y-5 text-sm">
                 <div>
                   <p className="mb-1 text-xs font-medium uppercase tracking-wider text-stone-500">Email</p>
-                  <a href="mailto:info@hlumisaproperties.co.za" className="text-amber-200 transition hover:underline">
-                    info@hlumisaproperties.co.za
+                  <a href="mailto:zola@hlumisaproperties.online" className="text-amber-200 transition hover:underline">
+                    zola@hlumisaproperties.online
                   </a>
                 </div>
                 <div>
                   <p className="mb-1 text-xs font-medium uppercase tracking-wider text-stone-500">Phone</p>
-                  <p className="text-stone-300">+27 (0) 82 555 0001</p>
+                  <p className="text-stone-300">+27 78 859 9963</p>
                 </div>
                 <div>
                   <p className="mb-1 text-xs font-medium uppercase tracking-wider text-stone-500">Address</p>
                   <p className="text-stone-300">
-                    Umhlanga Ridge<br />
-                    Durban, 4319<br />
+                    4 Westering Road<br />
+                    Port Elizabeth<br />
                     South Africa
                   </p>
                 </div>
                 <div>
                   <p className="mb-1 text-xs font-medium uppercase tracking-wider text-stone-500">Office Hours</p>
                   <p className="text-stone-300">Mon – Fri: 8:00 AM – 5:00 PM</p>
-                  <p className="text-stone-300">Saturday: 9:00 AM – 1:00 PM</p>
+                  <p className="text-stone-300">Saturday: Closed</p>
                   <p className="text-stone-500">Sunday: Closed</p>
                 </div>
               </div>
