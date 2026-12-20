@@ -17,7 +17,7 @@ export default function AgentPage() {
               Hlumisa Properties
             </p>
             <h1 className="max-w-3xl text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] drop-shadow-[0_0_25px_rgba(255,255,255,0.3)] sm:text-5xl sm:leading-[0.98] sm:tracking-[-0.05em] sm:drop-shadow-[0_0_35px_rgba(255,255,255,0.35)] lg:text-6xl xl:text-7xl">
-              Looking for property agents in Mdantsane & East London
+              Looking for property agents in Mdantsane, East London & Kwanobuhle
             </h1>
             <p className="max-w-2xl text-base leading-7 text-stone-300 sm:text-lg sm:leading-8 lg:text-xl">
               We need someone who owns their own car — or has access to a car. It doesn&apos;t matter who owns it, as long
